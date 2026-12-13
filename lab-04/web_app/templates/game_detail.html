@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }} — Steam DB{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ game.title }} <span style="color:#8f98a0; font-size:1rem;">(App ID: {{ game.app_id }})</span></h1>
+    <a href="{{ url_for('games') }}" class="btn btn-secondary">&larr; Назад до каталогу</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="label">Розробник</div>
+        <div class="value" style="font-size:1.25rem;">{{ game.developer_name }} ({{ game.developer_country }})</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Жанр / Рік</div>
+        <div class="value" style="font-size:1.25rem;">{{ game.genre_name }} / {{ game.release_year }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Поточна ціна</div>
+        <div class="value green">
+            {% if game.final_price == 0 %}Free{% else %}{{ "%.2f"|format(game.final_price) }} грн{% endif %}
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Онлайн / Пік</div>
+        <div class="value blue" style="font-size:1.3rem;">
+            {{ "{:,}".format(game.current_players).replace(",", " ") }} / {{ "{:,}".format(game.peak_players).replace(",", " ") }}
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Рейтинг</div>
+        <div class="value">{{ game.rating or '-' }} / 10</div>
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <h2>Лідерборд гравців по годинах у цій грі</h2>
+        {% if leaderboard %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Гравець</th>
+                    <th>Країна</th>
+                    <th>Годин</th>
+                    <th>Досягнення</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in leaderboard %}
+                <tr>
+                    <td>{{ row.rank_pos }}</td>
+                    <td><strong>{{ row.username }}</strong> (lvl {{ row.steam_level }})</td>
+                    <td>{{ row.country }}</td>
+                    <td>{{ "%.1f"|format(row.hours_played) }}</td>
+                    <td>{{ row.achievements_unlocked }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color:#8f98a0;">Ще немає гравців із награними годинами у цій грі.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Відгуки гравців ({{ reviews|length }})</h2>
+        {% for r in reviews %}
+        <div style="border-bottom: 1px solid #2a475e; padding: 0.75rem 0;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+                <strong>{{ r.username }} ({{ r.country }})</strong>
+                <span class="status-badge {{ 'status-Active' if r.is_recommended else 'status-Banned' }}">
+                    {{ 'Рекомендує' if r.is_recommended else 'Не рекомендує' }} ({{ r.rating }}/10)
+                </span>
+            </div>
+            <p>{{ r.review_text }}</p>
+            <small style="color:#8f98a0;">Корисно для {{ r.helpful_count }} гравців</small>
+        </div>
+        {% else %}
+        <p style="color:#8f98a0;">Відгуків для цієї гри ще немає.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

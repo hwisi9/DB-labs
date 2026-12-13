@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Аналітика та графіки — Steam DB{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Аналітика та візуалізація даних Steam</h1>
+    {% if current_user %}
+        <a href="{{ url_for('download_pdf_report') }}" class="btn btn-primary">Завантажити PDF-звіт</a>
+    {% endif %}
+</div>
+
+{% if current_user and current_user.role in ('admin', 'moderator') %}
+<div class="card">
+    <h2>Запустити розпродаж розробника (збережена функція <code>apply_developer_sale</code>)</h2>
+    <form class="filter-bar" method="post" style="margin-bottom:0;">
+        <div class="field" style="flex:1; min-width:220px;">
+            <label for="developer_id">Розробник</label>
+            <select id="developer_id" name="developer_id" required>
+                {% for d in developers %}
+                    <option value="{{ d.developer_id }}">{{ d.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field" style="width:180px;">
+            <label for="discount_percent">Знижка (0–90%)</label>
+            <input type="number" id="discount_percent" name="discount_percent" min="0" max="90" value="40" required>
+        </div>
+        <button type="submit" class="btn btn-success">Застосувати знижку</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="two-col">
+    {% if online_chart %}
+    <div class="card">
+        <h2>Топ-10 ігор за поточним онлайном</h2>
+        <div class="chart-box">
+            <img src="data:image/png;base64,{{ online_chart }}" alt="Онлайн гравців по іграх">
+        </div>
+    </div>
+    {% endif %}
+
+    {% if hours_chart %}
+    <div class="card">
+        <h2>Лідерборд гравців за годинами</h2>
+        <div class="chart-box">
+            <img src="data:image/png;base64,{{ hours_chart }}" alt="Топ гравців по годинах">
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% if price_chart %}
+<div class="card">
+    <h2>Середня ціна ігор за жанрами (базова vs зі знижкою)</h2>
+    <div class="chart-box">
+        <img src="data:image/png;base64,{{ price_chart }}" alt="Ціни за жанрами">
+    </div>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2>Зведена статистика по жанрах (VIEW <code>genre_statistics_view</code>)</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Жанр</th>
+                <th>Кількість ігор</th>
+                <th>Поточний онлайн</th>
+                <th>Макс. пік онлайну</th>
+                <th>Сер. базова ціна</th>
+                <th>Сер. фінальна ціна</th>
+                <th>Сер. рейтинг</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in genre_stats %}
+            <tr>
+                <td><strong>{{ row.genre_name }}</strong></td>
+                <td>{{ row.games_count }}</td>
+                <td>{{ "{:,}".format(row.total_current_players).replace(",", " ") }}</td>
+                <td>{{ "{:,}".format(row.max_peak_players).replace(",", " ") }}</td>
+                <td>{{ "%.2f"|format(row.avg_price) }} грн</td>
+                <td>{{ "%.2f"|format(row.avg_final_price) }} грн</td>
+                <td>{{ "%.2f"|format(row.avg_rating) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>REST API Endpoints (Рівень 3)</h2>
+    <p style="margin-bottom:0.6rem;">Для доступу до API передавайте заголовок <code>X-API-Key: {{ api_key_hint }}</code>:</p>
+    <ul style="margin-left:1.5rem; color:#66c0f4;">
+        <li><code>GET /api/games</code> — каталог ігор (підтримує фільтр <code>?genre=RPG</code>)</li>
+        <li><code>GET /api/games/&lt;game_id&gt;</code> — деталі гри + топ-5 гравців по годинах</li>
+        <li><code>POST /api/games</code> — додавання нової гри в форматі JSON</li>
+        <li><code>GET /api/leaderboard?limit=10</code> — глобальний лідерборд гравців по годинах</li>
+        <li><code>GET /api/stats</code> — статистика по жанрах</li>
+    </ul>
+</div>
+{% endblock %}

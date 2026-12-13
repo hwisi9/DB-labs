@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Головна — Steam DB{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Огляд платформи Steam</h1>
+    <div class="actions">
+        <a href="{{ url_for('games') }}" class="btn btn-primary">Каталог ігор</a>
+        <a href="{{ url_for('analytics') }}" class="btn btn-success">Графіки та статистика</a>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="label">Ігор у каталозі</div>
+        <div class="value">{{ summary.total_games or 0 }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Зараз у грі (онлайн)</div>
+        <div class="value blue">{{ "{:,}".format(summary.total_online or 0).replace(",", " ") }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Зареєстрованих гравців</div>
+        <div class="value">{{ summary.total_players or 0 }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Сумарно награно годин</div>
+        <div class="value green">{{ "{:,.1f}".format(summary.total_hours or 0).replace(",", " ") }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Ігор зі знижкою</div>
+        <div class="value green">{{ summary.on_sale_count or 0 }}</div>
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="card">
+        <h2>Топ-5 ігор за поточним онлайном</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Гра</th>
+                    <th>Онлайн</th>
+                    <th>Ціна</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for g in top_games %}
+                <tr>
+                    <td><a href="{{ url_for('game_detail', game_id=g.game_id) }}">{{ g.title }}</a></td>
+                    <td>{{ "{:,}".format(g.current_players).replace(",", " ") }}</td>
+                    <td>
+                        {% if g.final_price == 0 %}
+                            <span class="discount-badge">Free</span>
+                        {% else %}
+                            {% if g.discount_percent > 0 %}
+                                <span class="discount-badge">-{{ g.discount_percent }}%</span>
+                            {% endif %}
+                            <span class="final-price">{{ "%.0f"|format(g.final_price) }} грн</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Топ-5 лідерборду за годинами</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Гравець</th>
+                    <th>Годин</th>
+                    <th>Улюблена гра</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in top_players %}
+                <tr>
+                    <td>{{ p.global_rank }}</td>
+                    <td><strong>{{ p.username }}</strong> ({{ p.country }})</td>
+                    <td>{{ "%.1f"|format(p.total_hours) }} год</td>
+                    <td>{{ p.favorite_game or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

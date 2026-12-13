@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Каталог ігор — Steam DB{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Каталог ігор Steam ({{ games|length }})</h1>
+    <div class="actions">
+        {% if current_user and current_user.role in ('admin', 'moderator') %}
+            <a href="{{ url_for('add_game') }}" class="btn btn-success">+ Додати гру</a>
+        {% endif %}
+        {% if current_user %}
+            <a href="{{ url_for('download_pdf_report') }}" class="btn btn-primary">Завантажити PDF</a>
+        {% endif %}
+    </div>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('games') }}">
+    <div class="field" style="flex: 2; min-width: 190px;">
+        <label for="q">Пошук (назва або розробник)</label>
+        <input type="text" id="q" name="q" value="{{ filters.q }}" placeholder="Наприклад: Cyberpunk, Valve...">
+    </div>
+    <div class="field" style="min-width: 160px;">
+        <label for="genre_id">Жанр</label>
+        <select id="genre_id" name="genre_id">
+            <option value="">Усі жанри</option>
+            {% for ge in genres %}
+                <option value="{{ ge.genre_id }}" {% if filters.genre_id == ge.genre_id|string %}selected{% endif %}>
+                    {{ ge.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="field" style="width: 130px;">
+        <label for="max_price">Макс. ціна (грн)</label>
+        <input type="number" id="max_price" name="max_price" value="{{ filters.max_price }}" min="0" step="50" placeholder="2000">
+    </div>
+    <div class="field" style="min-width: 170px;">
+        <label for="sort">Сортування</label>
+        <select id="sort" name="sort">
+            <option value="online_desc" {% if filters.sort == 'online_desc' %}selected{% endif %}>За онлайном (спадання)</option>
+            <option value="price_asc" {% if filters.sort == 'price_asc' %}selected{% endif %}>За ціною (зростання)</option>
+            <option value="price_desc" {% if filters.sort == 'price_desc' %}selected{% endif %}>За ціною (спадання)</option>
+            <option value="rating_desc" {% if filters.sort == 'rating_desc' %}selected{% endif %}>За рейтингом</option>
+            <option value="year_desc" {% if filters.sort == 'year_desc' %}selected{% endif %}>Спочатку найновіші</option>
+            <option value="title_asc" {% if filters.sort == 'title_asc' %}selected{% endif %}>За назвою (А-Я)</option>
+        </select>
+    </div>
+    <div class="field" style="padding-bottom: 0.45rem;">
+        <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+            <input type="checkbox" name="only_discount" value="1" {% if filters.only_discount %}checked{% endif %}>
+            Тільки зі знижкою
+        </label>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Фільтрувати</button>
+        <a href="{{ url_for('games') }}" class="btn btn-secondary">Скинути</a>
+    </div>
+</form>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>App ID</th>
+                <th>Назва гри</th>
+                <th>Розробник</th>
+                <th>Жанр</th>
+                <th>Рік</th>
+                <th>Ціна</th>
+                <th>Онлайн зараз</th>
+                <th>Рейтинг</th>
+                {% if current_user and current_user.role in ('admin', 'moderator') %}
+                <th>Дії</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for g in games %}
+            <tr>
+                <td>{{ g.app_id }}</td>
+                <td><a href="{{ url_for('game_detail', game_id=g.game_id) }}">{{ g.title }}</a></td>
+                <td>{{ g.developer_name }}</td>
+                <td>{{ g.genre_name }}</td>
+                <td>{{ g.release_year }}</td>
+                <td>
+                    {% if g.price == 0 %}
+                        <span class="discount-badge">Free to Play</span>
+                    {% elif g.discount_percent > 0 %}
+                        <span class="discount-badge">-{{ g.discount_percent }}%</span>
+                        <span class="old-price">{{ "%.0f"|format(g.price) }}</span>
+                        <span class="final-price">{{ "%.0f"|format(g.final_price) }} грн</span>
+                    {% else %}
+                        <span class="final-price">{{ "%.0f"|format(g.price) }} грн</span>
+                    {% endif %}
+                </td>
+                <td>{{ "{:,}".format(g.current_players).replace(",", " ") }}</td>
+                <td>{{ g.rating or '-' }} / 10</td>
+                {% if current_user and current_user.role in ('admin', 'moderator') %}
+                <td class="actions">
+                    <a href="{{ url_for('edit_game', game_id=g.game_id) }}" class="btn btn-edit btn-small">Ред.</a>
+                    {% if current_user.role == 'admin' %}
+                    <form method="post" action="{{ url_for('delete_game', game_id=g.game_id) }}"
+                          onsubmit="return confirm('Видалити гру «{{ g.title }}»?');">
+                        <button type="submit" class="btn btn-delete btn-small">Видал.</button>
+                    </form>
+                    {% endif %}
+                </td>
+                {% endif %}
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9" style="text-align:center; padding: 2rem;">За заданими фільтрами ігор не знайдено.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

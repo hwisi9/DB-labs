@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Лідерборд гравців — Steam DB{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Лідерборд гравців за годинами у іграх</h1>
+</div>
+
+<div class="card">
+    <h2>Лідерборд по конкретній грі (збережена функція <code>get_game_leaderboard</code>)</h2>
+    <form class="filter-bar" method="get" action="{{ url_for('leaderboard') }}" style="margin-bottom: 1rem;">
+        <div class="field" style="flex:1; min-width: 240px;">
+            <label for="game_id">Оберіть гру</label>
+            <select id="game_id" name="game_id">
+                <option value="">-- Оберіть гру для перегляду топу --</option>
+                {% for g in games %}
+                    <option value="{{ g.game_id }}" {% if selected_game_id == g.game_id|string %}selected{% endif %}>
+                        {{ g.title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Показати топ гри</button>
+    </form>
+
+    {% if selected_game_title %}
+        <h3 style="color:#66c0f4; margin-bottom:0.8rem;">Топ гравців у «{{ selected_game_title }}»</h3>
+        {% if game_lb %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Місце</th>
+                    <th>Гравець</th>
+                    <th>Країна</th>
+                    <th>Рівень Steam</th>
+                    <th>Награно годин</th>
+                    <th>Досягнення</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in game_lb %}
+                <tr>
+                    <td><strong>#{{ r.rank_pos }}</strong></td>
+                    <td>{{ r.username }}</td>
+                    <td>{{ r.country }}</td>
+                    <td>{{ r.steam_level }}</td>
+                    <td><strong style="color:#a4d007;">{{ "%.1f"|format(r.hours_played) }} год</strong></td>
+                    <td>{{ r.achievements_unlocked }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color:#8f98a0;">У цій грі ще немає зареєстрованих годин.</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Глобальний рейтинг гравців Steam (VIEW <code>global_hours_leaderboard</code>)</h2>
+    <div class="table-container" style="border:none;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Гравець</th>
+                    <th>Країна</th>
+                    <th>Рівень</th>
+                    <th>Статус</th>
+                    <th>Ігор у бібліотеці</th>
+                    <th>Сумарно годин</th>
+                    <th>Досягнень</th>
+                    <th>Витрачено (грн)</th>
+                    <th>Улюблена гра</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in global_lb %}
+                <tr>
+                    <td><strong>#{{ r.global_rank }}</strong></td>
+                    <td><strong>{{ r.username }}</strong></td>
+                    <td>{{ r.country }}</td>
+                    <td>{{ r.steam_level }}</td>
+                    <td><span class="status-badge status-{{ r.status }}">{{ r.status }}</span></td>
+                    <td>{{ r.games_owned }}</td>
+                    <td><strong style="color:#a4d007;">{{ "%.1f"|format(r.total_hours) }}</strong></td>
+                    <td>{{ r.total_achievements }}</td>
+                    <td>{{ "%.2f"|format(r.total_spent) }}</td>
+                    <td>{{ r.favorite_game or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Вхід — Steam DB{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width:440px;">
+    <h1 style="color:#fff; margin-bottom:1.2rem;">Вхід у систему Steam DB</h1>
+    <form method="post">
+        <div class="form-group">
+            <label for="username">Логін</label>
+            <input type="text" id="username" name="username" required autofocus placeholder="admin">
+        </div>
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" required placeholder="••••••••">
+        </div>
+        <div class="form-actions">
+            <a href="{{ url_for('register') }}" class="btn btn-secondary">Реєстрація</a>
+            <button type="submit" class="btn btn-primary">Увійти</button>
+        </div>
+    </form>
+
+    <div style="margin-top:1.4rem; padding-top:1rem; border-top:1px solid #2a475e; font-size:0.85rem; color:#8f98a0;">
+        <strong>Тестові облікові записи:</strong><br>
+        Адміністратор: <code>admin</code> / <code>admin123</code><br>
+        Модератор: <code>moderator</code> / <code>mod123</code><br>
+        Користувач: <code>gamer</code> / <code>user123</code>
+    </div>
+</div>
+{% endblock %}

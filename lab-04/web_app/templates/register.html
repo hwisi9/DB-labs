@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Реєстрація — Steam DB{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width:460px;">
+    <h1 style="color:#fff; margin-bottom:1.2rem;">Реєстрація нового користувача</h1>
+    <form id="register-form" method="post" novalidate>
+        <div class="form-group">
+            <label for="username">Логін *</label>
+            <input type="text" id="username" name="username" required minlength="3" placeholder="Мінімум 3 символи">
+        </div>
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required placeholder="player@example.com">
+        </div>
+        <div class="form-group">
+            <label for="password">Пароль *</label>
+            <input type="password" id="password" name="password" required minlength="6" placeholder="Мінімум 6 символів">
+        </div>
+        <div class="form-group">
+            <label for="confirm_password">Підтвердження пароля *</label>
+            <input type="password" id="confirm_password" name="confirm_password" required placeholder="Повторіть пароль">
+        </div>
+        <div class="form-actions">
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Вже є акаунт</a>
+            <button type="submit" class="btn btn-success">Зареєструватися</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

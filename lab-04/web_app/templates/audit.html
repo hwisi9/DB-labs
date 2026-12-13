@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Аудит і логи — Steam DB{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Журнал аудиту та резервне копіювання</h1>
+    <a href="{{ url_for('admin_backup') }}" class="btn btn-success">Завантажити резервну копію БД (JSON)</a>
+</div>
+
+<div class="card">
+    <h2>Аудит змін цін та знижок (тригер <code>game_price_audit_trigger</code>)</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Гра</th>
+                <th>Стара ціна</th>
+                <th>Нова ціна</th>
+                <th>Стара знижка</th>
+                <th>Нова знижка</th>
+                <th>Хто змінив</th>
+                <th>Час</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in price_logs %}
+            <tr>
+                <td>{{ row.audit_id }}</td>
+                <td><strong>{{ row.title }}</strong></td>
+                <td>{{ "%.2f"|format(row.old_price) }} грн</td>
+                <td>{{ "%.2f"|format(row.new_price) }} грн</td>
+                <td>{{ row.old_discount }}%</td>
+                <td>{{ row.new_discount }}%</td>
+                <td>{{ row.changed_by }}</td>
+                <td>{{ row.changed_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" style="text-align:center;">Змін цін ще не зафіксовано.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Журнал активності користувачів (<code>activity_log</code>)</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Користувач</th>
+                <th>Дія</th>
+                <th>Таблиця</th>
+                <th>ID запису</th>
+                <th>Деталі</th>
+                <th>Час</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in activity_logs %}
+            <tr>
+                <td>{{ row.log_id }}</td>
+                <td><strong>{{ row.username }}</strong></td>
+                <td><span class="discount-badge">{{ row.action }}</span></td>
+                <td>{{ row.table_name or '-' }}</td>
+                <td>{{ row.record_id or '-' }}</td>
+                <td>{{ row.details or '-' }}</td>
+                <td>{{ row.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" style="text-align:center;">Журнал активності порожній.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
