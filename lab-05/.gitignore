@@ -1,0 +1,4 @@
+backups/*.dump
+__pycache__/
+*.pyc
+.env
