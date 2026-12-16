@@ -1,0 +1,4 @@
+__pycache__/
+backups/dump_*/
+backups/books_dump_*/
+*.pyc
