@@ -1,0 +1,114 @@
+{
+  "timestamp": "2026-12-19T00:35:19.673Z",
+  "dataset": {
+    "users": 200,
+    "categories": 10,
+    "tags": 20,
+    "posts": 5000,
+    "comments": 25000
+  },
+  "seedTimeMs": {
+    "mongo": 549,
+    "pg": 1839
+  },
+  "scenarios": [
+    {
+      "key": "read_single_post",
+      "name": "Читання 1 посту з коментарями",
+      "mongo": {
+        "avgMs": 0.41,
+        "p50Ms": 0.397,
+        "p95Ms": 0.509
+      },
+      "pg": {
+        "avgMs": 1.033,
+        "p50Ms": 1.003,
+        "p95Ms": 1.221
+      }
+    },
+    {
+      "key": "feed_page_10",
+      "name": "Стрічка (10 постів + лічильники)",
+      "mongo": {
+        "avgMs": 0.567,
+        "p50Ms": 0.568,
+        "p95Ms": 0.649
+      },
+      "pg": {
+        "avgMs": 20.639,
+        "p50Ms": 20.549,
+        "p95Ms": 21.36
+      }
+    },
+    {
+      "key": "multi_tag_all",
+      "name": "Пошук за 2 тегами (AND)",
+      "mongo": {
+        "avgMs": 0.615,
+        "p50Ms": 0.596,
+        "p95Ms": 0.75
+      },
+      "pg": {
+        "avgMs": 1.706,
+        "p50Ms": 1.628,
+        "p95Ms": 2.244
+      }
+    },
+    {
+      "key": "full_text_search",
+      "name": "Повнотекстовий пошук",
+      "mongo": {
+        "avgMs": 2.675,
+        "p50Ms": 2.628,
+        "p95Ms": 3.209
+      },
+      "pg": {
+        "avgMs": 2.33,
+        "p50Ms": 2.283,
+        "p95Ms": 2.559
+      }
+    },
+    {
+      "key": "agg_top_authors",
+      "name": "Агрегація: Топ-10 авторів",
+      "mongo": {
+        "avgMs": 8.183,
+        "p50Ms": 8.18,
+        "p95Ms": 8.778
+      },
+      "pg": {
+        "avgMs": 1.982,
+        "p50Ms": 1.929,
+        "p95Ms": 2.319
+      }
+    },
+    {
+      "key": "update_author_name",
+      "name": "Оновлення username автора",
+      "mongo": {
+        "avgMs": 1.454,
+        "p50Ms": 1.371,
+        "p95Ms": 1.91
+      },
+      "pg": {
+        "avgMs": 0.309,
+        "p50Ms": 0.298,
+        "p95Ms": 0.387
+      }
+    },
+    {
+      "key": "insert_comment",
+      "name": "Додавання нового коментаря",
+      "mongo": {
+        "avgMs": 0.394,
+        "p50Ms": 0.384,
+        "p95Ms": 0.492
+      },
+      "pg": {
+        "avgMs": 0.347,
+        "p50Ms": 0.3,
+        "p95Ms": 0.589
+      }
+    }
+  ]
+}

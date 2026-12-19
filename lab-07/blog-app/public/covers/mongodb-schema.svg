@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#052e16"/>
+      <stop offset="55%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <rect width="800" height="400" fill="url(#grid)"/>
+  <circle cx="670" cy="80" r="140" fill="#10b981" opacity="0.16"/>
+  <circle cx="110" cy="340" r="120" fill="#34d399" opacity="0.12"/>
+  <!-- Left label -->
+  <rect x="48" y="48" width="142" height="30" rx="15" fill="rgba(16,185,129,0.22)" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="119" y="68" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">БАЗИ ДАНИХ</text>
+  <text x="48" y="138" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">MongoDB</text>
+  <text x="48" y="182" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600">Документні схеми</text>
+  <text x="48" y="226" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="16">Embedded • Reference • Hybrid • Computed</text>
+  <!-- Leaf emblem -->
+  <g transform="translate(48,266)">
+    <rect width="48" height="48" rx="12" fill="rgba(255,255,255,0.12)"/>
+    <path d="M24 9 C15 18 14 29 24 38 C34 29 33 18 24 9 Z" fill="#34d399"/>
+    <line x1="24" y1="14" x2="24" y2="39" stroke="#052e16" stroke-width="2"/>
+  </g>
+  <text x="112" y="295" fill="#ecfdf5" font-family="Consolas, monospace" font-size="15">$jsonSchema • BSON</text>
+  <!-- Right JSON card -->
+  <g transform="translate(455,62)">
+    <rect width="300" height="276" rx="14" fill="rgba(6,24,18,0.82)" stroke="#34d399" stroke-opacity="0.4" stroke-width="1.5"/>
+    <circle cx="22" cy="22" r="5" fill="#ef4444"/>
+    <circle cx="40" cy="22" r="5" fill="#f59e0b"/>
+    <circle cx="58" cy="22" r="5" fill="#22c55e"/>
+    <text x="80" y="27" fill="#6ee7b7" font-family="Consolas, monospace" font-size="12">post.document.json</text>
+    <line x1="0" y1="40" x2="300" y2="40" stroke="rgba(255,255,255,0.12)"/>
+    <g font-family="Consolas, monospace" font-size="13.5">
+      <text x="20" y="68" fill="#94a3b8">{</text>
+      <text x="34" y="92" fill="#6ee7b7">"_id"</text><text x="80" y="92" fill="#e2e8f0">: ObjectId(...),</text>
+      <text x="34" y="116" fill="#6ee7b7">"title"</text><text x="96" y="116" fill="#fde68a">: "NoSQL Guide",</text>
+      <text x="34" y="140" fill="#6ee7b7">"author"</text><text x="104" y="140" fill="#e2e8f0">: {</text>
+      <text x="52" y="164" fill="#93c5fd">"username"</text><text x="138" y="164" fill="#fde68a">: "ivan_dev"</text>
+      <text x="34" y="188" fill="#e2e8f0">},</text>
+      <text x="34" y="212" fill="#6ee7b7">"tags"</text><text x="86" y="212" fill="#c4b5fd">: ["mongodb", "nosql"],</text>
+      <text x="34" y="236" fill="#6ee7b7">"comments"</text><text x="120" y="236" fill="#e2e8f0">: [ ... ]</text>
+      <text x="20" y="260" fill="#94a3b8">}</text>
+    </g>
+  </g>
+</svg>

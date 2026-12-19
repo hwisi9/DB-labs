@@ -1,0 +1,17 @@
+{
+  "name": "blog-app",
+  "version": "1.0.0",
+  "description": "Повноцінна блог-система на MongoDB та Express.js (Лабораторна робота №7, Рівень 3)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:api": "node ../scripts/test_api.js",
+    "benchmark": "node ../benchmark/compare_mongo_pg.js"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.8",
+    "express": "^5.1.0",
+    "mongodb": "^6.15.0",
+    "pg": "^8.14.1"
+  }
+}

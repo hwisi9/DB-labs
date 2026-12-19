@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechBlog — Блог-система на MongoDB</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="/vendor/chartjs/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo">🍃</span>
+        <div>
+          <h1>TechBlog</h1>
+          <span class="brand-sub">MongoDB + Express.js • ЛР №7</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Основна навігація">
+        <button class="nav-btn active" data-tab="feed">Стрічка</button>
+        <button class="nav-btn" data-tab="geo">Геопошук</button>
+        <button class="nav-btn" data-tab="moderation">
+          Модерація <span id="modBadge" class="badge hidden">0</span>
+        </button>
+        <button class="nav-btn" data-tab="analytics">Аналітика</button>
+      </nav>
+
+      <div class="header-actions">
+        <select id="currentUserSelect" class="user-select" title="Поточний користувач"></select>
+
+        <div class="notif-wrap">
+          <button id="notifToggleBtn" class="icon-btn" title="Сповіщення" aria-label="Сповіщення">
+            🔔 <span id="notifBadge" class="badge badge-danger hidden">0</span>
+          </button>
+          <div id="notifDropdown" class="notif-dropdown hidden">
+            <div class="notif-head">
+              <strong>Сповіщення</strong>
+              <button id="markAllReadBtn" class="link-btn">Прочитати всі</button>
+            </div>
+            <div id="notifList" class="notif-list"></div>
+          </div>
+        </div>
+
+        <button id="newPostBtn" class="btn btn-primary">+ Новий пост</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="offlineBanner" class="banner banner-warn hidden">
+      API недоступне — відображаються резервні демонстраційні дані (<code>mockPosts</code>).
+    </div>
+
+    <!-- Вкладка: Стрічка -->
+    <section id="tab-feed" class="tab-panel active">
+      <div class="controls-card">
+        <div class="search-row">
+          <input type="text" id="searchInput" placeholder="Повнотекстовий пошук за назвою або текстом ($text)..." />
+          <select id="categoryFilter">
+            <option value="">Усі категорії</option>
+          </select>
+          <select id="authorFilter">
+            <option value="">Усі автори</option>
+          </select>
+          <select id="sortFilter">
+            <option value="newest">Найновіші</option>
+            <option value="popular">Популярні (перегляди)</option>
+            <option value="likes">Найкращі (рейтинг)</option>
+            <option value="comments">Найбільше коментарів</option>
+          </select>
+          <button id="searchBtn" class="btn btn-primary">Знайти</button>
+          <button id="resetFiltersBtn" class="btn btn-ghost">Скинути</button>
+        </div>
+
+        <div class="tags-filter-row">
+          <div class="tags-mode">
+            <span>Теги:</span>
+            <label><input type="radio" name="tagMode" value="all" checked /> Усі (<code>$all</code>)</label>
+            <label><input type="radio" name="tagMode" value="any" /> Будь-який (<code>$in</code>)</label>
+          </div>
+          <div id="tagChipsBar" class="tag-chips"></div>
+        </div>
+
+        <div id="queryMetaBar" class="query-meta">
+          <span id="resultsCount">Завантаження...</span>
+          <div class="meta-pills">
+            <span id="cachePill" class="pill">Кеш: —</span>
+            <span id="latencyPill" class="pill">Час: —</span>
+            <span id="strategyPill" class="pill hidden"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="postsGrid" class="posts-grid"></div>
+      <div id="paginationBar" class="pagination"></div>
+    </section>
+
+    <!-- Вкладка: Геопошук -->
+    <section id="tab-geo" class="tab-panel">
+      <div class="controls-card">
+        <h2>Геопросторовий пошук статей (<code>2dsphere</code> / <code>$geoNear</code>)</h2>
+        <p class="muted">Оберіть українське місто або задайте координати вручну, щоб знайти найближчі публікації.</p>
+        <div class="geo-form">
+          <label>Місто-пресет
+            <select id="geoCityPreset">
+              <option value="25.3254,50.7472">Луцьк (25.33, 50.75)</option>
+              <option value="24.0297,49.8397">Львів (24.03, 49.84)</option>
+              <option value="30.5234,50.4501">Київ (30.52, 50.45)</option>
+              <option value="36.2304,49.9935">Харків (36.23, 49.99)</option>
+              <option value="30.7233,46.4825">Одеса (30.72, 46.48)</option>
+              <option value="35.0462,48.4647">Дніпро (35.05, 48.46)</option>
+              <option value="24.7111,48.9226">Івано-Франківськ (24.71, 48.92)</option>
+            </select>
+          </label>
+          <label>Довгота (lng)
+            <input type="number" step="0.0001" id="geoLng" value="25.3254" />
+          </label>
+          <label>Широта (lat)
+            <input type="number" step="0.0001" id="geoLat" value="50.7472" />
+          </label>
+          <label>Радіус: <strong id="geoRadiusVal">150</strong> км
+            <input type="range" id="geoRadius" min="10" max="600" step="10" value="150" />
+          </label>
+          <button id="geoSearchBtn" class="btn btn-primary">Шукати поруч</button>
+        </div>
+      </div>
+      <div id="geoResultsMeta" class="muted" style="margin: 1rem 0;"></div>
+      <div id="geoResultsGrid" class="posts-grid"></div>
+    </section>
+
+    <!-- Вкладка: Модерація -->
+    <section id="tab-moderation" class="tab-panel">
+      <div class="controls-card">
+        <div class="mod-header">
+          <div>
+            <h2>Модерація коментарів</h2>
+            <p class="muted">Управління статусами кореневих та вкладених відповідей (<code>pending</code> / <code>approved</code> / <code>rejected</code>).</p>
+          </div>
+          <div class="mod-tabs" id="modStatusFilters">
+            <button class="chip-btn active" data-status="pending">Очікують (<span id="mc-pending">0</span>)</button>
+            <button class="chip-btn" data-status="approved">Схвалені (<span id="mc-approved">0</span>)</button>
+            <button class="chip-btn" data-status="rejected">Відхилені (<span id="mc-rejected">0</span>)</button>
+            <button class="chip-btn" data-status="all">Усі (<span id="mc-all">0</span>)</button>
+          </div>
+        </div>
+      </div>
+      <div id="moderationList" class="moderation-list"></div>
+    </section>
+
+    <!-- Вкладка: Аналітика -->
+    <section id="tab-analytics" class="tab-panel">
+      <div class="controls-card analytics-top">
+        <div>
+          <h2>Аналітична панель</h2>
+          <p class="muted">Агрегаційна статистика MongoDB у реальному часі + метрики LRU-кешу.</p>
+        </div>
+        <div class="analytics-actions">
+          <button id="refreshAnalyticsBtn" class="btn btn-ghost">Оновити</button>
+          <button id="clearCacheBtn" class="btn btn-danger-outline">Очистити кеш</button>
+        </div>
+      </div>
+
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Топ-10 авторів за кількістю постів</h3>
+          <div class="chart-wrap"><canvas id="chartAuthors"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Розподіл постів за категоріями</h3>
+          <div class="chart-wrap"><canvas id="chartCategories"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Топ-10 найпопулярніших тегів</h3>
+          <div class="chart-wrap"><canvas id="chartTags"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Динаміка публікацій за місяцями</h3>
+          <div class="chart-wrap"><canvas id="chartMonthly"></canvas></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальне вікно деталей посту -->
+  <div id="postModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content modal-lg">
+      <button class="modal-close" data-close="postModal" aria-label="Закрити">&times;</button>
+      <div id="postDetails"></div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно створення/редагування посту -->
+  <div id="editorModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="modal-close" data-close="editorModal" aria-label="Закрити">&times;</button>
+      <h2 id="editorTitle">Новий пост</h2>
+      <form id="postForm" class="post-form">
+        <input type="hidden" id="editPostId" />
+        <label>Заголовок *
+          <input type="text" id="formTitle" required minlength="3" maxlength="200" placeholder="Наприклад: Індекси в MongoDB" />
+        </label>
+        <div class="form-row">
+          <label>Автор *
+            <select id="formAuthor" required></select>
+          </label>
+          <label>Категорія *
+            <select id="formCategory" required></select>
+          </label>
+          <label>Статус
+            <select id="formStatus">
+              <option value="published">Опубліковано</option>
+              <option value="draft">Чернетка</option>
+              <option value="archived">Архів</option>
+            </select>
+          </label>
+        </div>
+        <label>Короткий опис (excerpt)
+          <input type="text" id="formExcerpt" placeholder="Стислий опис для картки посту" />
+        </label>
+        <label>Текст статті * <span class="muted">(<span id="contentLen">0</span> / мін. 100 символів)</span>
+          <textarea id="formContent" rows="6" required minlength="100" placeholder="Детальний зміст статті (щонайменше 100 символів для валідації $jsonSchema)..."></textarea>
+        </label>
+        <div class="form-row">
+          <label>Теги (через кому)
+            <input type="text" id="formTags" placeholder="mongodb, nodejs, express" />
+          </label>
+          <label>Місто (геолокація)
+            <select id="formCity">
+              <option value="Луцьк|25.3254|50.7472">Луцьк</option>
+              <option value="Львів|24.0297|49.8397">Львів</option>
+              <option value="Київ|30.5234|50.4501">Київ</option>
+              <option value="Харків|36.2304|49.9935">Харків</option>
+              <option value="Одеса|30.7233|46.4825">Одеса</option>
+              <option value="Дніпро|35.0462|48.4647">Дніпро</option>
+              <option value="Івано-Франківськ|24.7111|48.9226">Івано-Франківськ</option>
+              <option value="Вінниця|28.4682|49.2331">Вінниця</option>
+              <option value="Рівне|26.2516|50.6199">Рівне</option>
+              <option value="Тернопіль|25.5948|49.5535">Тернопіль</option>
+            </select>
+          </label>
+        </div>
+        <label id="changeSummaryWrap" class="hidden">Опис змін (для історії версій)
+          <input type="text" id="formChangeSummary" placeholder="Наприклад: Доповнено розділ про індекси" />
+        </label>
+        <div id="formError" class="form-error hidden"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close="editorModal">Скасувати</button>
+          <button type="submit" id="savePostBtn" class="btn btn-primary">Зберегти пост</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+</body>
+</html>

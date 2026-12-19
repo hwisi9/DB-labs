@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e1065"/>
+      <stop offset="55%" stop-color="#5b21b6"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <rect width="800" height="400" fill="url(#grid)"/>
+  <circle cx="620" cy="195" r="155" fill="#c084fc" opacity="0.2"/>
+  <rect x="48" y="48" width="182" height="30" rx="15" fill="rgba(192,132,252,0.22)" stroke="#e9d5ff" stroke-opacity="0.5"/>
+  <text x="139" y="68" fill="#f3e8ff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">ШТУЧНИЙ ІНТЕЛЕКТ</text>
+  <text x="48" y="140" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">RAG &amp; Vector Search</text>
+  <text x="48" y="184" fill="#e9d5ff" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="600">Python • LLM • Embeddings</text>
+  <text x="48" y="226" fill="#d8b4fe" font-family="Consolas, monospace" font-size="14.5">cosine_similarity([0.12, -0.44, 0.87, ...])</text>
+  <rect x="48" y="262" width="290" height="46" rx="10" fill="rgba(15,23,42,0.55)" stroke="#c084fc"/>
+  <text x="193" y="291" fill="#f5f3ff" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="middle">Семантичний пошук українською ✨</text>
+  <!-- Neural network nodes -->
+  <g transform="translate(500,80)" stroke="#d8b4fe" stroke-width="2" opacity="0.9">
+    <!-- connections -->
+    <line x1="28" y1="40" x2="122" y2="25" opacity="0.45"/>
+    <line x1="28" y1="40" x2="122" y2="115" opacity="0.45"/>
+    <line x1="28" y1="120" x2="122" y2="25" opacity="0.45"/>
+    <line x1="28" y1="120" x2="122" y2="115" opacity="0.65"/>
+    <line x1="28" y1="120" x2="122" y2="205" opacity="0.45"/>
+    <line x1="28" y1="200" x2="122" y2="115" opacity="0.45"/>
+    <line x1="28" y1="200" x2="122" y2="205" opacity="0.6"/>
+    <line x1="122" y1="25" x2="216" y2="75" opacity="0.5"/>
+    <line x1="122" y1="115" x2="216" y2="75" opacity="0.7"/>
+    <line x1="122" y1="115" x2="216" y2="165" opacity="0.7"/>
+    <line x1="122" y1="205" x2="216" y2="165" opacity="0.5"/>
+    <!-- nodes -->
+    <circle cx="28" cy="40" r="16" fill="#38bdf8"/>
+    <circle cx="28" cy="120" r="16" fill="#38bdf8"/>
+    <circle cx="28" cy="200" r="16" fill="#38bdf8"/>
+    <circle cx="122" cy="25" r="18" fill="#c084fc"/>
+    <circle cx="122" cy="115" r="20" fill="#e879f9"/>
+    <circle cx="122" cy="205" r="18" fill="#c084fc"/>
+    <circle cx="216" cy="75" r="20" fill="#34d399"/>
+    <circle cx="216" cy="165" r="20" fill="#fbbf24"/>
+  </g>
+</svg>

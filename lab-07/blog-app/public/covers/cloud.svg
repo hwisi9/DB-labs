@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <circle cx="620" cy="200" r="160" fill="#fff" opacity="0.1"/>
+  <rect x="48" y="48" width="194" height="30" rx="15" fill="rgba(255,255,255,0.2)" stroke="#e0f2fe" stroke-opacity="0.55"/>
+  <text x="145" y="68" fill="#f0f9ff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">ХМАРНІ ТЕХНОЛОГІЇ</text>
+  <text x="48" y="142" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800">Cloud Native</text>
+  <text x="48" y="186" fill="#e0f2fe" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="600">AWS • Azure • MongoDB Atlas</text>
+  <text x="48" y="228" fill="#bae6fd" font-family="Consolas, monospace" font-size="15">Serverless • Auto-scaling • CDN</text>
+  <g transform="translate(470,118)">
+    <path d="M74 148 C34 148 6 122 6 88 C6 58 28 34 58 30 C72 6 98 -8 128 -8 C168 -8 200 18 208 54 C236 58 258 80 258 106 C258 130 236 148 208 148 Z"
+          fill="rgba(255,255,255,0.9)" />
+    <text x="132" y="96" fill="#0369a1" font-family="Consolas, monospace" font-size="22" font-weight="800" text-anchor="middle">99.99% SLA</text>
+    <text x="132" y="124" fill="#0c4a6e" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Multi-Region Replica Set</text>
+  </g>
+</svg>

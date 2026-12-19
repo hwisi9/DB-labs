@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#134e4a"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <rect width="800" height="400" fill="url(#grid)"/>
+  <circle cx="630" cy="200" r="170" fill="#14b8a6" opacity="0.14"/>
+  <rect x="48" y="48" width="150" height="30" rx="15" fill="rgba(20,184,166,0.22)" stroke="#2dd4bf" stroke-opacity="0.5"/>
+  <text x="123" y="68" fill="#99f6e4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">ОПТИМІЗАЦІЯ</text>
+  <text x="48" y="138" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">Індекси MongoDB</text>
+  <text x="48" y="182" fill="#ccfbf1" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="600">B-Tree • Multikey • 2dsphere</text>
+  <text x="48" y="224" fill="#99f6e4" font-family="Consolas, monospace" font-size="15">explain("executionStats")</text>
+  <rect x="48" y="256" width="166" height="40" rx="10" fill="rgba(16,185,129,0.25)" stroke="#34d399"/>
+  <text x="131" y="282" fill="#ecfdf5" font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="middle">IXSCAN • 0 ms</text>
+  <rect x="228" y="256" width="166" height="40" rx="10" fill="rgba(239,68,68,0.18)" stroke="#f87171" stroke-dasharray="4 3"/>
+  <text x="311" y="282" fill="#fecaca" font-family="Consolas, monospace" font-size="14" text-anchor="middle" text-decoration="line-through">COLLSCAN</text>
+  <!-- Right B-Tree diagram -->
+  <g transform="translate(470,70)" stroke="#5eead4" stroke-width="2">
+    <line x1="145" y1="44" x2="65" y2="112" opacity="0.7"/>
+    <line x1="145" y1="44" x2="225" y2="112" opacity="0.7"/>
+    <line x1="65" y1="140" x2="25" y2="210" opacity="0.5"/>
+    <line x1="65" y1="140" x2="105" y2="210" opacity="0.5"/>
+    <line x1="225" y1="140" x2="185" y2="210" opacity="0.5"/>
+    <line x1="225" y1="140" x2="265" y2="210" opacity="0.5"/>
+    <rect x="92" y="16" width="106" height="38" rx="9" fill="#0f766e"/>
+    <text x="145" y="40" fill="#fff" stroke="none" font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="middle">[ M | S ]</text>
+    <rect x="20" y="108" width="90" height="36" rx="8" fill="#115e59"/>
+    <text x="65" y="131" fill="#ccfbf1" stroke="none" font-family="Consolas, monospace" font-size="13" text-anchor="middle">A .. L</text>
+    <rect x="180" y="108" width="90" height="36" rx="8" fill="#115e59"/>
+    <text x="225" y="131" fill="#ccfbf1" stroke="none" font-family="Consolas, monospace" font-size="13" text-anchor="middle">T .. Z</text>
+    <rect x="0" y="204" width="52" height="34" rx="7" fill="rgba(15,23,42,0.85)"/>
+    <rect x="78" y="204" width="52" height="34" rx="7" fill="rgba(15,23,42,0.85)"/>
+    <rect x="160" y="204" width="52" height="34" rx="7" fill="rgba(15,23,42,0.85)"/>
+    <rect x="238" y="204" width="52" height="34" rx="7" fill="#059669"/>
+    <text x="26" y="226" fill="#99f6e4" stroke="none" font-family="Consolas, monospace" font-size="12" text-anchor="middle">doc</text>
+    <text x="104" y="226" fill="#99f6e4" stroke="none" font-family="Consolas, monospace" font-size="12" text-anchor="middle">doc</text>
+    <text x="186" y="226" fill="#99f6e4" stroke="none" font-family="Consolas, monospace" font-size="12" text-anchor="middle">doc</text>
+    <text x="264" y="226" fill="#fff" stroke="none" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">HIT</text>
+  </g>
+</svg>

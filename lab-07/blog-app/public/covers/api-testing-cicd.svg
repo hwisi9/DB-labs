@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#052e16"/>
+      <stop offset="55%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <rect width="800" height="400" fill="url(#grid)"/>
+  <circle cx="670" cy="80" r="140" fill="#4ade80" opacity="0.16"/>
+  <rect x="48" y="48" width="146" height="30" rx="15" fill="rgba(74,222,128,0.22)" stroke="#86efac" stroke-opacity="0.5"/>
+  <text x="121" y="68" fill="#dcfce7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">ТЕСТУВАННЯ</text>
+  <text x="48" y="138" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">API Testing &amp; CI/CD</text>
+  <text x="48" y="182" fill="#dcfce7" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="600">Автоматичні перевірки</text>
+  <rect x="48" y="218" width="246" height="50" rx="10" fill="rgba(22,163,74,0.45)" stroke="#86efac" stroke-width="1.5"/>
+  <text x="171" y="250" fill="#f0fdf4" font-family="Consolas, monospace" font-size="19" font-weight="700" text-anchor="middle">✓ 28 PASSED • 0 FAIL</text>
+  <!-- Test terminal -->
+  <g transform="translate(442,66)">
+    <rect width="310" height="268" rx="14" fill="rgba(5,20,10,0.86)" stroke="#4ade80" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="22" cy="22" r="5" fill="#ef4444"/>
+    <circle cx="40" cy="22" r="5" fill="#f59e0b"/>
+    <circle cx="58" cy="22" r="5" fill="#22c55e"/>
+    <text x="80" y="27" fill="#86efac" font-family="Consolas, monospace" font-size="12">node scripts/test_api.js</text>
+    <line x1="0" y1="40" x2="310" y2="40" stroke="rgba(255,255,255,0.12)"/>
+    <g font-family="Consolas, monospace" font-size="12.5" fill="#bbf7d0">
+      <text x="18" y="70">[PASS] GET /api/health -&gt; 200</text>
+      <text x="18" y="96">[PASS] Cache MISS -&gt; HIT (8.2x)</text>
+      <text x="18" y="122">[PASS] $facet pagination p=1,2</text>
+      <text x="18" y="148">[PASS] Multi-tag $all / $in</text>
+      <text x="18" y="174">[PASS] Geo search $geoNear</text>
+      <text x="18" y="200">[PASS] Versioning v1 -&gt; v2 -&gt; v3</text>
+      <text x="18" y="226">[PASS] Toggle vote (1/user)</text>
+      <text x="18" y="252" fill="#4ade80" font-weight="700">Pipeline: READY TO DEPLOY</text>
+    </g>
+  </g>
+</svg>

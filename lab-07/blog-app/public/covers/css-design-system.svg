@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#831843"/>
+      <stop offset="55%" stop-color="#be185d"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <rect width="800" height="400" fill="url(#grid)"/>
+  <circle cx="650" cy="100" r="150" fill="#f472b6" opacity="0.2"/>
+  <rect x="48" y="48" width="110" height="30" rx="15" fill="rgba(244,114,182,0.25)" stroke="#fbcfe8" stroke-opacity="0.55"/>
+  <text x="103" y="68" fill="#fce7f3" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">UX / UI</text>
+  <text x="48" y="138" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">Дизайн-системи</text>
+  <text x="48" y="182" fill="#fce7f3" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600">Адаптивний CSS Grid</text>
+  <text x="48" y="226" fill="#fbcfe8" font-family="Consolas, monospace" font-size="14">minmax(320px, 1fr) • :root tokens</text>
+  <!-- Color swatches -->
+  <g transform="translate(48,266)">
+    <circle cx="20" cy="20" r="18" fill="#0f766e" stroke="#fff" stroke-width="2"/>
+    <circle cx="64" cy="20" r="18" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+    <circle cx="108" cy="20" r="18" fill="#ec4899" stroke="#fff" stroke-width="2"/>
+    <circle cx="152" cy="20" r="18" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+    <circle cx="196" cy="20" r="18" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+  </g>
+  <!-- Layout mockup -->
+  <g transform="translate(458,64)">
+    <rect width="294" height="272" rx="14" fill="rgba(255,255,255,0.94)"/>
+    <rect x="0" y="0" width="294" height="38" rx="14" fill="#0f172a"/>
+    <rect x="0" y="24" width="294" height="14" fill="#0f172a"/>
+    <circle cx="22" cy="19" r="5" fill="#f472b6"/>
+    <rect x="38" y="14" width="76" height="10" rx="5" fill="#94a3b8"/>
+    <rect x="18" y="54" width="122" height="92" rx="8" fill="#fce7f3"/>
+    <rect x="152" y="54" width="124" height="92" rx="8" fill="#e0f2fe"/>
+    <rect x="18" y="158" width="80" height="92" rx="8" fill="#ede9fe"/>
+    <rect x="108" y="158" width="80" height="92" rx="8" fill="#dcfce7"/>
+    <rect x="198" y="158" width="78" height="92" rx="8" fill="#fef3c7"/>
+    <rect x="28" y="68" width="60" height="10" rx="5" fill="#db2777"/>
+    <rect x="28" y="88" width="96" height="8" rx="4" fill="#f472b6" opacity="0.6"/>
+    <rect x="162" y="68" width="60" height="10" rx="5" fill="#0284c7"/>
+    <rect x="162" y="88" width="96" height="8" rx="4" fill="#38bdf8" opacity="0.6"/>
+  </g>
+</svg>
